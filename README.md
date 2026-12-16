@@ -168,6 +168,12 @@ To port to Nova Launcher, an AOSP launcher fork, or even a non-launcher app:
 
 PRs adding a ready-made patch set for another launcher are welcome.
 
+**Tested status:** everything in this repo — the overlay, all 3 patches, the
+setup flow — is only actually built and tested against Lawnchair. Porting to
+another launcher is expected to work given how these Android APIs behave,
+but it hasn't been verified on anything else yet. Treat other-launcher ports
+as untested until someone confirms one.
+
 ## Security notes
 
 - Generate your own random tokens — never reuse the examples.

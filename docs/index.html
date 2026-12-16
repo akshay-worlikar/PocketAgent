@@ -154,6 +154,10 @@ Nova Launcher, an AOSP fork, or any other app means copying the <code>overlay/ag
 folder in, adding the equivalent manifest entries, and calling that one line from the new
 host's own startup code. See the README for the step-by-step — PRs for other launchers are
 welcome.</p>
+<p><b>Tested status:</b> everything in this repo — the overlay, all 3 patches, the setup
+flow — is only actually built and tested against Lawnchair. Porting to another launcher is
+expected to work based on how the Android APIs involved behave, but it hasn't been verified
+on anything else yet. Treat other-launcher ports as untested until someone confirms one.</p>
 
 <h2 id="support">Support this project</h2>
 <div class="support">
