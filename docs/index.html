@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PocketAgent — control your Android phone from an AI agent</title>
+<style>
+  :root{--bg:#0d1117;--panel:#161b22;--text:#c9d1d9;--muted:#8b949e;--accent:#58a6ff;--green:#3fb950;--border:#30363d;}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;line-height:1.6}
+  .wrap{max-width:860px;margin:0 auto;padding:48px 20px 80px}
+  h1{font-size:2.2em;margin-bottom:4px}
+  .tagline{color:var(--muted);font-size:1.15em;margin-top:0}
+  .badges a{margin-right:8px}
+  .cta{display:flex;gap:12px;flex-wrap:wrap;margin:24px 0 36px}
+  .btn{display:inline-block;padding:10px 18px;border-radius:8px;text-decoration:none;font-weight:600;border:1px solid var(--border)}
+  .btn-primary{background:var(--green);color:#04250f}
+  .btn-secondary{background:var(--panel);color:var(--text)}
+  h2{border-bottom:1px solid var(--border);padding-bottom:8px;margin-top:48px}
+  .feature-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;margin:20px 0}
+  .feature{background:var(--panel);border:1px solid var(--border);border-radius:10px;padding:14px 16px}
+  .feature b{color:var(--accent)}
+  pre{background:var(--panel);border:1px solid var(--border);border-radius:8px;padding:14px 16px;overflow-x:auto}
+  code{background:var(--panel);padding:2px 6px;border-radius:4px;font-size:.92em}
+  pre code{background:none;padding:0}
+  .mode{background:var(--panel);border:1px solid var(--border);border-radius:10px;padding:16px 20px;margin:14px 0}
+  .mode h3{margin-top:0;color:var(--green)}
+  ol li, ul li{margin-bottom:8px}
+  .note{background:#1c2128;border-left:3px solid var(--accent);padding:10px 16px;border-radius:0 6px 6px 0;margin:16px 0}
+  .support{background:var(--panel);border:1px solid var(--border);border-radius:10px;padding:20px}
+  footer{margin-top:60px;color:var(--muted);font-size:.9em;text-align:center}
+  a{color:var(--accent)}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<h1>🤖 PocketAgent</h1>
+<p class="tagline">Control your Android phone from Claude, Hermes, or any MCP agent — free &amp; open source.</p>
+
+<div class="cta">
+  <a class="btn btn-primary" href="https://github.com/akshay-worlikar/PocketAgent">⭐ View on GitHub</a>
+  <a class="btn btn-secondary" href="#setup">Jump to setup</a>
+  <a class="btn btn-secondary" href="#support">Support the project</a>
+</div>
+
+<p>PocketAgent wires a WebSocket-based <a href="https://modelcontextprotocol.io">MCP</a>
+bridge into <a href="https://github.com/LawnchairLauncher/lawnchair">Lawnchair</a> so an AI
+agent can tap, swipe, type, read the screen, launch apps, and read notifications on your
+own phone — with a physical kill switch and nothing ever enabled by default.</p>
+
+<p>It ships as a small overlay + three patches you apply on top of <em>your own</em> Lawnchair
+checkout — not a fork. Bring whatever Lawnchair version fits your phone / Android release;
+PocketAgent stays compatible as upstream moves.</p>
+
+<h2>What you get</h2>
+<div class="feature-grid">
+  <div class="feature"><b>Phone control</b> — tap, swipe, type_text, screenshot, read_screen as MCP tools</div>
+  <div class="feature"><b>App &amp; workspace tools</b> — launch_app, list_apps, app groups, workspace layout</div>
+  <div class="feature"><b>Notifications</b> — read incoming notifications via a listener service</div>
+  <div class="feature"><b>Kill switch</b> — Quick Settings tile stops the link instantly, any time</div>
+  <div class="feature"><b>Off by default</b> — every fresh install/rebuild starts disabled; you opt in</div>
+  <div class="feature"><b>No secrets in the APK</b> — pair per-device; the built app is safe to share</div>
+</div>
+
+<h2>Two ways to run it</h2>
+
+<div class="mode">
+  <h3>1. Local network only — recommended</h3>
+  <p>Phone and PC on the same WiFi. Point the app at <code>ws://&lt;your-PC-LAN-IP&gt;:8790/ws</code>.
+  No Cloudflare, no public exposure, no extra account. Most people should stop here.</p>
+</div>
+
+<div class="mode">
+  <h3>2. Remote — optional</h3>
+  <p>Want it to keep working when the phone leaves the house? Put just the <code>/ws</code>
+  endpoint behind a free <a href="https://developers.cloudflare.com/cloudflare-one/connections/connect-networks/">Cloudflare Tunnel</a>,
+  optionally with Cloudflare Access in front for a second auth layer. Fully optional — see
+  <a href="https://github.com/akshay-worlikar/PocketAgent/blob/main/docs/REMOTE.md">docs/REMOTE.md</a>.</p>
+</div>
+
+<div class="note">The MCP control endpoint (<code>/mcp</code>) should always stay on
+localhost/LAN — never put it on the public internet. Only the phone's WebSocket link
+(<code>/ws</code>) is ever tunneled, and only if you choose remote mode.</div>
+
+<h2 id="setup">Setup</h2>
+
+<ol>
+<li><b>Get a Lawnchair source tree.</b> Clone
+<a href="https://github.com/LawnchairLauncher/lawnchair">LawnchairLauncher/lawnchair</a>
+— any branch/release that fits your phone.</li>
+
+<li><b>Drop in the overlay.</b> Copy everything under <code>overlay/</code> from this repo
+into your Lawnchair checkout, same paths (new files only, nothing overwritten):
+<pre><code>cp -r overlay/lawnchair/src/app/lawnchair/agent  &lt;lawnchair&gt;/lawnchair/src/app/lawnchair/
+cp overlay/lawnchair/res/drawable/*.xml          &lt;lawnchair&gt;/lawnchair/res/drawable/
+cp overlay/lawnchair/res/xml/*.xml               &lt;lawnchair&gt;/lawnchair/res/xml/</code></pre>
+</li>
+
+<li><b>Apply the 3 patches</b> from the root of your Lawnchair checkout:
+<pre><code>git apply /path/to/PocketAgent/patches/01-build.gradle.patch
+git apply /path/to/PocketAgent/patches/02-AndroidManifest.xml.patch
+git apply /path/to/PocketAgent/patches/03-LawnchairApp.kt.patch</code></pre>
+(the first one just renames the app label — skip it if you want to keep "Lawnchair")
+</li>
+
+<li><b>Build &amp; install</b> the APK exactly as you would stock Lawnchair
+(Android Studio or <code>./gradlew assembleRelease</code>).</li>
+
+<li><b>Run the bridge</b> on your PC:
+<pre><code>cd bridge
+pip install -r requirements.txt
+cp .env.example .env   # fill in PHONE_TOKEN and MCP_TOKEN with random hex strings
+python3 bridge.py</code></pre>
+(or install <code>bridge/pocketagent-bridge.service</code> with systemd)
+</li>
+
+<li><b>Pair the phone.</b> Open the "Hermes Agent" app, set Server URL to
+<code>ws://&lt;PC-LAN-IP&gt;:8790/ws</code> and Bearer token to your <code>PHONE_TOKEN</code>.
+Grant Accessibility + Notification access from the buttons on that screen, then flip the
+enable switch. CF-Access fields stay blank for local setups.</li>
+
+<li><b>Point your MCP client</b> (Claude / Hermes / anything) at
+<code>http://&lt;PC-IP&gt;:8790/mcp</code> with <code>Authorization: Bearer &lt;MCP_TOKEN&gt;</code>.</li>
+</ol>
+
+<p>Full details, security notes and the remote-access guide are in the
+<a href="https://github.com/akshay-worlikar/PocketAgent#readme">README</a>.</p>
+
+<h2 id="support">Support this project</h2>
+<div class="support">
+<p>PocketAgent is free, open source (Apache 2.0), and has no paywall. If it's useful to you
+and you want to chip in, these will go live shortly — for now, starring and sharing the
+repo already helps:</p>
+<ul>
+  <li>UPI (India): <em>coming soon</em></li>
+  <li>Ko-fi (international): <em>coming soon</em></li>
+</ul>
+</div>
+
+<footer>
+PocketAgent — <a href="https://github.com/akshay-worlikar/PocketAgent">github.com/akshay-worlikar/PocketAgent</a>
+· Apache License 2.0
+</footer>
+
+</div>
+</body>
+</html>
