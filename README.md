@@ -138,6 +138,36 @@ buttons on that screen, then flip the enable switch.
 Configure Claude / Hermes / your MCP client to call `http://<PC-IP>:8790/mcp`
 with `Authorization: Bearer <MCP_TOKEN>`.
 
+## Not tied to Lawnchair — porting to another launcher (or any app)
+
+The agent itself (`overlay/agent/`) is plain Android: an `AccessibilityService`,
+a `NotificationListenerService`, a background `Service` holding the WebSocket
+link, a boot receiver, a QS tile, and a setup Activity. None of it calls into
+Lawnchair internals — Android's Accessibility API already works system-wide
+no matter which installed app hosts the service, so taps/swipes/screen-reads
+work across the whole device either way.
+
+Lawnchair is just the reference host used here because it's open source and
+actively maintained. Only the 3 patch files are Lawnchair-specific, and
+they're small:
+
+1. `01-build.gradle.patch` — app label rename (cosmetic, optional)
+2. `02-AndroidManifest.xml.patch` — registers the new components/permissions
+3. `03-LawnchairApp.kt.patch` — **one line**: `AgentService.start(this)`
+   called from `Application.onCreate()`
+
+To port to Nova Launcher, an AOSP launcher fork, or even a non-launcher app:
+- Copy `overlay/lawnchair/src/app/lawnchair/agent/` (and the `res/` files)
+  into that project, same relative structure.
+- Add the equivalent manifest entries from `02-AndroidManifest.xml.patch`
+  (service/receiver/tile declarations + permissions) adapted to that app's
+  manifest.
+- Call `AgentService.start(this)` once from that app's own
+  `Application.onCreate()` (or any Activity's `onCreate()` — it doesn't have
+  to be a launcher at all).
+
+PRs adding a ready-made patch set for another launcher are welcome.
+
 ## Security notes
 
 - Generate your own random tokens — never reuse the examples.

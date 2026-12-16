@@ -141,6 +141,20 @@ enable switch. CF-Access fields stay blank for local setups.</li>
 <p>Full details, security notes and the remote-access guide are in the
 <a href="https://github.com/akshay-worlikar/PocketAgent#readme">README</a>.</p>
 
+<h2>Not tied to Lawnchair</h2>
+<p>The agent (<code>overlay/agent/</code>) is plain Android — an
+<code>AccessibilityService</code>, a <code>NotificationListenerService</code>, a background
+link service, a boot receiver, a QS tile, a setup screen. Android's Accessibility API works
+system-wide no matter which installed app hosts it, so taps/swipes/screen-reads work across
+the whole device regardless. Lawnchair is just the reference host because it's open source
+and actively maintained.</p>
+<p>Only the 3 patch files are Lawnchair-specific, and the one that matters is a single line:
+<code>AgentService.start(this)</code> in <code>Application.onCreate()</code>. Porting to
+Nova Launcher, an AOSP fork, or any other app means copying the <code>overlay/agent/</code>
+folder in, adding the equivalent manifest entries, and calling that one line from the new
+host's own startup code. See the README for the step-by-step — PRs for other launchers are
+welcome.</p>
+
 <h2 id="support">Support this project</h2>
 <div class="support">
 <p>PocketAgent is free, open source (Apache 2.0), and has no paywall. If it's useful to you
