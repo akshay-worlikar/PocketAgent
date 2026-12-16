@@ -11,6 +11,31 @@ Android release). PocketAgent never forks or vendors Lawnchair itself — it's
 a handful of new files + three small patches you apply on top, so it stays
 compatible with old and new phones alike and upgrades with upstream.
 
+## Who this is for, and why
+
+Right now most AI agents stop at your PC. Your phone is where a lot of real
+life actually happens — WhatsApp, delivery apps, banking apps, OTPs, random
+mobile-only forms — and none of it has an API. PocketAgent gives an agent
+eyes and hands on your phone the same way it already has on your desktop.
+
+- **Automate phone-only chores** — reorder from a food app, check a price,
+  fill in a form, tap through a flow that has no API — by describing the
+  task instead of doing the taps yourself.
+- **Accessibility** — if tapping/swiping precisely is hard (motor
+  impairment, low vision, shaky hands, age), you can drive the phone by
+  describing what you want instead of hitting small targets.
+- **Personal assistant workflows** — "read my notifications and tell me
+  what's urgent," "open the banking app and check my balance," "mute this
+  app for an hour" — handled by whatever agent you already use on your PC.
+- **QA / app testing** — script and replay taps, swipes and screen reads on
+  a real device without a full Appium/UIAutomator rig.
+- **Builders & tinkerers** — a ready-made Accessibility-Service + MCP bridge
+  to build your own phone-automation project on, instead of writing one
+  from scratch.
+- **Full control, not a black box** — it's a thin layer over a launcher you
+  already trust the source of, with a kill switch always within reach and
+  nothing enabled until you turn it on.
+
 ## What you get
 
 - **Phone side** — an Accessibility Service + Notification Listener exposed
