@@ -1,0 +1,17 @@
+[Unit]
+Description=PocketAgent bridge (phone <-> MCP)
+After=network.target
+
+[Service]
+Type=simple
+WorkingDirectory=/opt/pocketagent/bridge
+EnvironmentFile=/opt/pocketagent/bridge/.env
+ExecStart=/usr/bin/python3 /opt/pocketagent/bridge/bridge.py
+Restart=on-failure
+RestartSec=3
+# Harden a little; relax if your distro's systemd is older/different.
+NoNewPrivileges=true
+PrivateTmp=true
+
+[Install]
+WantedBy=multi-user.target

@@ -1,0 +1,12 @@
+diff --git a/lawnchair/src/app/lawnchair/LawnchairApp.kt b/lawnchair/src/app/lawnchair/LawnchairApp.kt
+index 20909f9..3ade3e6 100644
+--- a/lawnchair/src/app/lawnchair/LawnchairApp.kt
++++ b/lawnchair/src/app/lawnchair/LawnchairApp.kt
+@@ -64,6 +64,7 @@ class LawnchairApp : Application() {
+     override fun onCreate() {
+         super.onCreate()
+         instance = this
++        app.lawnchair.agent.AgentService.start(this)
+         QuickStepContract.sRecentsDisabled = !recentsEnabled
+         Flowerpot.Manager.getInstance(this)
+     }

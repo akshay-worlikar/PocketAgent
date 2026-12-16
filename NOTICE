@@ -1,0 +1,11 @@
+PocketAgent
+Copyright 2026 Akshay Worlikar
+
+Licensed under the Apache License, Version 2.0.
+
+This project ships, as an optional overlay, a small set of additions
+designed to be applied on top of Lawnchair (https://github.com/LawnchairLauncher/lawnchair),
+also licensed under the Apache License, Version 2.0, Copyright The Lawnchair
+Open Source Project and contributors. PocketAgent does not redistribute
+Lawnchair's source — users must obtain their own Lawnchair checkout and
+apply the overlay/patches in this repository themselves.

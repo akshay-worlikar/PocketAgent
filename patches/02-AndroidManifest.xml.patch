@@ -1,0 +1,50 @@
+diff --git a/lawnchair/AndroidManifest.xml b/lawnchair/AndroidManifest.xml
+index fed6188..60bf634 100644
+--- a/lawnchair/AndroidManifest.xml
++++ b/lawnchair/AndroidManifest.xml
+@@ -20,9 +20,12 @@
+     xmlns:tools="http://schemas.android.com/tools">
+ 
+     <uses-permission android:name="android.permission.INTERNET" />
++    <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
++    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+     <uses-permission android:name="android.permission.PACKAGE_USAGE_STATS" tools:ignore="ProtectedPermissions" />
+     <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
+     <uses-permission android:name="android.permission.FOREGROUND_SERVICE_DATA_SYNC" />
++    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_SPECIAL_USE" />
+     <uses-permission android:name="com.google.android.apps.nexuslauncher.permission.QSB" />
+     <uses-permission android:name="com.kieronquinn.app.smartspacer.permission.ACCESS_SMARTSPACER"/>
+     <uses-permission android:name="android.permission.READ_CONTACTS" />
+@@ -166,5 +169,32 @@
+             android:name="org.chickenhook.restrictionbypass.BypassProvider"
+             android:authorities="${applicationId}.restrictionbypass"
+             tools:node="remove"/>
++
++        <activity android:name="app.lawnchair.agent.AgentSetupActivity" android:label="Hermes Agent" android:exported="true">
++            <intent-filter>
++                <action android:name="android.intent.action.MAIN" />
++                <category android:name="android.intent.category.LAUNCHER" />
++            </intent-filter>
++        </activity>
++        <service android:name="app.lawnchair.agent.AgentService" android:exported="false" android:foregroundServiceType="specialUse">
++            <property android:name="android.app.PROPERTY_SPECIAL_USE_FGS_SUBTYPE" android:value="outbound link to the user's own Hermes agent"/>
++        </service>
++        <service android:name="app.lawnchair.agent.AgentAccessibilityService" android:label="Hermes Agent" android:exported="true"
++            android:permission="android.permission.BIND_ACCESSIBILITY_SERVICE">
++            <intent-filter><action android:name="android.accessibilityservice.AccessibilityService"/></intent-filter>
++            <meta-data android:name="android.accessibilityservice" android:resource="@xml/agent_accessibility_config"/>
++        </service>
++        <service android:name="app.lawnchair.agent.AgentNotificationListener" android:label="Hermes Agent" android:exported="true"
++            android:permission="android.permission.BIND_NOTIFICATION_LISTENER_SERVICE">
++            <intent-filter><action android:name="android.service.notification.NotificationListenerService"/></intent-filter>
++        </service>
++        <service android:name="app.lawnchair.agent.AgentKillSwitchTile" android:label="Agent screen lock" android:exported="true"
++            android:icon="@drawable/ic_agent_unlock" android:permission="android.permission.BIND_QUICK_SETTINGS_TILE">
++            <intent-filter><action android:name="android.service.quicksettings.action.QS_TILE"/></intent-filter>
++            <meta-data android:name="android.service.quicksettings.ACTIVE_TILE" android:value="true"/>
++        </service>
++        <receiver android:name="app.lawnchair.agent.AgentBootReceiver" android:exported="true">
++            <intent-filter><action android:name="android.intent.action.BOOT_COMPLETED"/></intent-filter>
++        </receiver>
+     </application>
+ </manifest>

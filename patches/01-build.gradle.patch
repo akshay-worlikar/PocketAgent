@@ -1,0 +1,18 @@
+diff --git a/build.gradle b/build.gradle
+index fc3ef62..de07249 100644
+--- a/build.gradle
++++ b/build.gradle
+@@ -244,11 +244,11 @@ android {
+ 
+         debug {
+             applicationIdSuffix ".debug"
+-            resValue("string", "derived_app_name", "Lawnchair (Debug)")
++            resValue("string", "derived_app_name", "Zephyr Home")
+         }
+ 
+         release {
+-            resValue("string", "derived_app_name", "Lawnchair")
++            resValue("string", "derived_app_name", "Zephyr Home")
+             minifyEnabled true
+             shrinkResources true
+             proguardFiles proguardFilesFromAosp + "proguard.pro"
